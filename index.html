@@ -5,23 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VPnGate 家宽节点池</title>
 <style>
-  body { font-family: -apple-system, system-ui, sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1.2rem; line-height: 1.7; color: #222; }
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1.2rem; line-height: 1.75; color: #222; }
   code { background: #f4f4f4; padding: .15em .4em; border-radius: 4px; font-size: .92em; }
-  pre { background: #f4f4f4; padding: .9rem; border-radius: 6px; overflow-x: auto; font-size: .9em; }
+  pre { background: #f4f4f4; padding: .9rem; border-radius: 6px; overflow-x: auto; font-size: .88em; }
   .warn { background: #fff8e1; border-left: 4px solid #f0ad4e; padding: .8rem 1rem; margin: 1.2rem 0; }
+  .info { background: #e8f4fd; border-left: 4px solid #3d8fd1; padding: .8rem 1rem; margin: 1.2rem 0; }
   h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92em; }
+  th, td { border: 1px solid #ddd; padding: .45rem .6rem; text-align: left; }
+  th { background: #f7f7f7; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  .no { color: #c0392b; font-weight: 600; }
 </style>
 </head>
 <body>
 <h1>VPnGate 家宽节点池</h1>
-<p>Mihomo / Clash 订阅（每 30 分钟自动更新）</p>
+<p>每 30 分钟自动收割 · 真实 OpenVPN 握手实测 · 住宅 ISP 筛选</p>
+
+<h2>① Clash / Mihomo 系（推荐）</h2>
 <pre>https://darkelf123.github.io/vpngate-sub/vpngate.yaml</pre>
-<div class="warn">
-<strong>注意</strong>：节点来自 VPN Gate 公开志愿者清单，稳定性无保证。
-部分节点是共享中继（出口 IP 对大量用户暴露）。
-凭据为公开账号 <code>vpn/vpn</code>。请自用，勿转售。
+
+<div class="info">
+<strong>⚠️ 内核版本必须 ≥ 1.19.26</strong><br>
+v1.19.25 才有 OpenVPN 出站，v1.19.26 才支持 CBC cipher（VPN Gate 节点全是 AES-128-CBC）。
+低于此版本会「导入后节点全红」或提示 <code>Unknown proxy type</code>。
 </div>
-<p>订阅文件是标准 Mihomo 配置，直接在 Clash Verge Rev / FlClash / Mihomo 客户端里
-添加「订阅」并填入上面地址即可。</p>
+
+<table>
+<tr><th>客户端</th><th>支持</th><th>备注</th></tr>
+<tr><td><b>OpenClash</b>（路由器）</td><td class="ok">✅</td><td>必须选 <b>Meta 内核</b>，版本 ≥ 1.19.26</td></tr>
+<tr><td>Clash Verge Rev</td><td class="ok">✅</td><td>内核 ≥ 1.19.26</td></tr>
+<tr><td>FlClash</td><td class="ok">✅</td><td>最新版内核</td></tr>
+<tr><td>Stash / CFA 旧版</td><td>⚠️</td><td>内核偏旧，OpenVPN 支持不全</td></tr>
+<tr><td>v2rayN / v2rayNG</td><td class="no">❌</td><td>不认 Clash YAML，且 OpenVPN 不在其协议列表 → 用下面的 ②</td></tr>
+</table>
+
+<h2>② sing-box / v2rayN 等</h2>
+<pre>https://darkelf123.github.io/vpngate-sub/vpngate-singbox.json</pre>
+
+<p>这份不是常规订阅，而是把节点池暴露成<b>本地 SOCKS5 / HTTP 代理</b>（<code>127.0.0.1:7890</code>），
+流量从日本住宅 ISP 出去。</p>
+
+<pre>sing-box run -c vpngate-singbox.json
+# v2rayN: 服务器 → 添加 [Socks] 服务器 → 127.0.0.1 : 7890</pre>
+
+<div class="info">
+v2rayN 的订阅解析层只认 <code>vmess://</code> / <code>vless://</code> / <code>ss://</code> /
+<code>trojan://</code> 这类 URI，不认 Clash YAML 也没有 OpenVPN 的 URI 形式。
+但它<b>支持 SOCKS</b>，所以走本地 SOCKS 中转可以绕开限制。
+</div>
+
+<h2>节点结构</h2>
+<table>
+<tr><th>组</th><th>类型</th><th>内容</th></tr>
+<tr><td>优选</td><td>url-test</td><td>住宅 ISP 节点（hosting=False）</td></tr>
+<tr><td>备胎</td><td>url-test</td><td>共享中继（public-vpn-*），延迟低但会分流</td></tr>
+<tr><td>自动切换</td><td>fallback</td><td>优选优先，全灭才落备胎（Clash 版独有）</td></tr>
+</table>
+
+<div class="warn">
+<strong>使用须知</strong>：节点来自 VPN Gate 公开志愿者清单，<b>稳定性无保证</b>，随时可能下线。
+部分节点是共享中继（出口 IP 对大量用户暴露）。凭据为公开账号 <code>vpn/vpn</code>。
+请自用，勿转售，遵守当地法律。
+</div>
 </body>
 </html>
