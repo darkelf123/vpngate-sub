@@ -5,56 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VPnGate 家宽节点池</title>
 <style>
-  body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1.2rem; line-height: 1.75; color: #222; }
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1.2rem; line-height: 1.75; color: #222; }
   code { background: #f4f4f4; padding: .15em .4em; border-radius: 4px; font-size: .92em; }
   pre { background: #f4f4f4; padding: .9rem; border-radius: 6px; overflow-x: auto; font-size: .88em; }
-  .warn { background: #fff8e1; border-left: 4px solid #f0ad4e; padding: .8rem 1rem; margin: 1.2rem 0; }
-  .info { background: #e8f4fd; border-left: 4px solid #3d8fd1; padding: .8rem 1rem; margin: 1.2rem 0; }
-  h1 { font-size: 1.5rem; }
-  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .warn { background: #fff8e1; border-left: 4px solid #f0ad4e; padding: .9rem 1rem; margin: 1.2rem 0; }
+  .info { background: #e8f4fd; border-left: 4px solid #3d8fd1; padding: .9rem 1rem; margin: 1.2rem 0; }
+  .bad { background: #fdecea; border-left: 4px solid #d9534f; padding: .9rem 1rem; margin: 1.2rem 0; }
   table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92em; }
   th, td { border: 1px solid #ddd; padding: .45rem .6rem; text-align: left; }
   th { background: #f7f7f7; }
   .ok { color: #1a7f37; font-weight: 600; }
   .no { color: #c0392b; font-weight: 600; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
 </style>
 </head>
 <body>
 <h1>VPnGate 家宽节点池</h1>
 <p>每 30 分钟自动收割 · 真实 OpenVPN 握手实测 · 住宅 ISP 筛选</p>
 
+<div class="bad">
+<strong>⚠️ 导入后 google 打不开（ERR_CONNECTION_CLOSED）？</strong><br>
+不是规则的问题 —— 是 <strong>TUN 模式下的路由环路</strong>：开 TUN 后客户端把自己发出的
+OpenVPN 出站连接也抓进隧道，隧道握手包回到自己，永远建不起来，流量回落直连。<br>
+<b>解法：关掉 TUN / VPN 模式，只用「系统代理」。</b>
+</div>
+
 <h2>① Clash / Mihomo 系（推荐）</h2>
 <pre>https://darkelf123.github.io/vpngate-sub/vpngate.yaml</pre>
 
 <div class="info">
 <strong>⚠️ 内核版本必须 ≥ 1.19.26</strong><br>
-v1.19.25 才有 OpenVPN 出站，v1.19.26 才支持 CBC cipher（VPN Gate 节点全是 AES-128-CBC）。
-低于此版本会「导入后节点全红」或提示 <code>Unknown proxy type</code>。
+v1.19.25 才有 OpenVPN 出站，但解析本订阅会报 <code>has unset fields: tls-crypt</code>；
+v1.19.26 才支持 CBC cipher（本节点全是 AES-128-CBC）。
 </div>
 
 <table>
-<tr><th>客户端</th><th>支持</th><th>备注</th></tr>
-<tr><td><b>OpenClash</b>（路由器）</td><td class="ok">✅</td><td>必须选 <b>Meta 内核</b>，版本 ≥ 1.19.26</td></tr>
-<tr><td>Clash Verge Rev</td><td class="ok">✅</td><td>内核 ≥ 1.19.26</td></tr>
-<tr><td>FlClash</td><td class="ok">✅</td><td>最新版内核</td></tr>
-<tr><td>Stash / CFA 旧版</td><td>⚠️</td><td>内核偏旧，OpenVPN 支持不全</td></tr>
-<tr><td>v2rayN / v2rayNG</td><td class="no">❌</td><td>不认 Clash YAML，且 OpenVPN 不在其协议列表 → 用下面的 ②</td></tr>
+<tr><th>场景</th><th>OpenVPN 出站</th><th>说明</th></tr>
+<tr><td><b>OpenClash</b>（路由器）</td><td class="ok">✅</td><td>无「抓自己出站」的环路 —— 首选</td></tr>
+<tr><td>Clash Mi / Verge（<b>关 TUN</b>，用系统代理）</td><td class="ok">✅</td><td>只代理显式走代理的应用</td></tr>
+<tr><td>Clash Mi / Verge（<b>开 TUN</b>）</td><td class="no">❌</td><td>路由环路 → 隧道起不来 → 回落直连</td></tr>
+<tr><td>v2rayN / v2rayNG</td><td class="no">❌</td><td>不认 Clash YAML，OpenVPN 也不在其协议列表 → 用下面的 ②</td></tr>
 </table>
 
 <h2>② sing-box / v2rayN 等</h2>
 <pre>https://darkelf123.github.io/vpngate-sub/vpngate-singbox.json</pre>
-
 <p>这份不是常规订阅，而是把节点池暴露成<b>本地 SOCKS5 / HTTP 代理</b>（<code>127.0.0.1:7890</code>），
 流量从日本住宅 ISP 出去。</p>
-
 <pre>sing-box run -c vpngate-singbox.json
 # v2rayN: 服务器 → 添加 [Socks] 服务器 → 127.0.0.1 : 7890</pre>
-
-<div class="info">
-v2rayN 的订阅解析层只认 <code>vmess://</code> / <code>vless://</code> / <code>ss://</code> /
-<code>trojan://</code> 这类 URI，不认 Clash YAML 也没有 OpenVPN 的 URI 形式。
-但它<b>支持 SOCKS</b>，所以走本地 SOCKS 中转可以绕开限制。
-</div>
 
 <h2>节点结构</h2>
 <table>
