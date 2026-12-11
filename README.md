@@ -12,28 +12,26 @@
 
 ### ⚠️ 订阅地址我导入clash，无法访问google，是不是规则没写好？
 
-**答：规则没问题，是权限。** 2026-12-11 实测复现与定位：
+**答：规则没问题。是 TUN 模式下的路由环路。** 2026-12-11 实测复现与定位：
 
-| 测试 | 结果 |
-|---|---|
-| 发布 YAML 的字段完整性 | ✅ `type, server, port, proto, udp, username, password, cipher, data-ciphers, data-ciphers-fallback, auth, comp-lzo, ca, cert, key` —— 官方文档要求全在 |
-| 证书内容 vs 原始 .ovpn | ✅ 逐字节一致（只差尾部换行，无害）|
-| DNS 解析 google（走 mihomo 自己的 1053） | ✅ `142.251.152.119` 等真实 Google IP |
-| `rules` 段 | ✅ `MATCH,节点选择` + `mode: rule`，无 GEOIP/GEOSITE 依赖 |
-| **非 root 运行 mihomo** | ❌ **14/14 节点 EOF，alive=0** |
-| **root 运行 mihomo** | ✅ **11/14 alive，出口 IP = 节点 IP（106.168.151.103）** |
+| 测试（同一份已发布 YAML） | OpenVPN alive | google.com.hk | 出口 IP | 是节点吗 |
+|---|---|---|---|---|
+| **不开 TUN** | 12/14 | ✅ 200 | `111.238.189.171` | ✅ 是（KDDI）|
+| **开 TUN** | **0/14** | ❌ | `186.247.41.57` | ❌ 否（PacketHub，直连回落）|
+| **开 TUN + `route-exclude-address`** | **0/14** | ❌ | `187.15.134.244` | ❌ 否（GSL，直连回落）|
 
-**根因**：mihomo 的 openvpn 出站要为每个节点建一个 **TUN 虚拟网卡**
-（官方文档 `dev`：*"虚拟网卡类型，当前仅支持 tun"*）→ 建 TUN 需要 **CAP_NET_ADMIN / root**。
-非 root 时隧道建不起来 → 全部 EOF → 节点全红 → 没有可用出口 → google 打不开。
+**根因**：开 TUN 后，mihomo 自己发出的 **OpenVPN 出站连接也被 TUN 抓进去** →
+隧道握手包回到 mihomo 自己 → 隧道永远建不起来 → 流量回落直连 → google `ERR_CONNECTION_CLOSED`。
 
-**这解释了主人的现象**：桌面版 Clash/Mihomo 客户端如果**没开管理员权限 / 没开 TUN 模式**，
-就会看到「节点全红 + google 不通」。
+> ⚠️ **迷惑现象**：节点全死但客户端仍开着代理 → 流量走**直连** →
+> 在被墙环境下表现为「google 连不上」，而不是「没有代理」。
+> 实测到过：mihomo 全 EOF 时 curl 照样拿到出口 IP，但那是**旁路由 `.222` 的代理出口**
+> （GSL Networks / PacketHub），**不是任何 VPN Gate 节点**。
+> ⇒ **判断节点是否真活，必须比对「出口 IP == 节点 server IP」，不能只看「能不能上网」。**
 
-> ⚠️ 注意：一旦节点全死而客户端仍开着系统代理，流量会**直接走直连**——
-> 在被墙环境下表现为「google 打不开」，而不是「没有代理」。
-> 本机实测到过这种情况：mihomo 全 EOF 时，curl 依然拿到了出口 IP，
-> 但那个 IP 是**旁路由代理的出口**（GSL Networks/PacketHub），**不是任何 VPN Gate 节点**。
+**✅ 更正一条早先的错误结论**：曾推断「OpenVPN 出站需要 root/TUN 权限」，**这是错的**。
+mihomo 的 openvpn 出站用的是**用户态 IP 栈**（源码 `newIPStack`，不建内核 TUN 设备），
+实测**非 root 反而更正常**（12/14 alive vs root 的 9/14）。权限不是问题。
 
 ### ✅ 已做的三处加固（2026-12-11 已上线）
 
@@ -48,16 +46,33 @@
    `192.168/16`、`224/4`、`240/4`。
    在路由器上尤其重要：否则访问自家 `192.168.x.x` 也会绕一圈 VPN。
 
-### 📌 客户端必读：权限要求
+### 📌 客户端必读：TUN 模式是 OpenVPN 出站的死穴
 
-| 客户端 | 要求 |
-|---|---|
-| **OpenClash**（路由器） | ✅ 天然有 root/TUN 权限 —— **首选场景** |
-| Clash Verge Rev / FlClash（桌面） | ⚠️ **必须开 TUN 模式 + 管理员权限**，否则 OpenVPN 节点全红 |
-| Mihomo 本体（非 root） | ❌ OpenVPN 出站不可用 |
+| 场景 | OpenVPN 出站 | 说明 |
+|---|---|---|
+| **OpenClash**（路由器） | ✅ | 路由器上没有「抓自己出站」的环路问题 —— **首选场景** |
+| Clash Mi / Clash Verge（**开 TUN**） | ❌ | 环路 → 隧道起不来 → 回落直连 → google 连不上 |
+| Clash Mi / Clash Verge（**关 TUN，只用系统代理**） | ✅ | 只代理显式走代理的应用，不会自噬 |
+| mihomo 本体（无 TUN） | ✅ | 实测 12/14 alive |
 
-**判断方法**：客户端里看节点延迟/延迟测试 —— 全是 `timeout`/`EOF` 就是权限不足，
-不是节点坏了（同一时刻 root 下是 11/14 alive）。
+**Clash Mi on Android 的具体做法**：
+1. **关掉 TUN / VPN 模式**，只用**系统代理**
+   （Clash Mi 的「VPN 模式」= TUN，会触发环路）
+2. 浏览器里设好代理即可；要全局生效就用浏览器的代理插件
+3. 若 Clash Mi 只能走 VPN 模式 → **这条路用不了 OpenVPN 节点**，改用 sing-box 那份（见下）
+
+**Clash Mi 有已知同类问题**：仓库 issue #436「openvpn 与 clashmi 同时使用问题」。
+
+### 📌 内核版本硬门槛
+- **v1.19.25** —— OpenVPN 出站**首次**支持，但**解析我们的配置会失败**：
+  `proxy 0: '' has unset fields: tls-crypt`（v1.19.25 实测报错）
+- **v1.19.26** —— **才支持 CBC cipher**（我们的节点全是 `AES-128-CBC`），实测通过 ✅
+⇒ **必须 ≥ 1.19.26**。Clash Mi 最新版（v1.0.34.x）应该够，但要在客户端里确认内核版本。
+
+### 📌 备选：sing-box 那份（架构不同，不受 TUN 环路影响）
+
+`vpngate-singbox.json` 用的是 sing-box 的 **openvpn endpoint**（不是 mihomo 的 openvpn 出站），
+架构不同。但 sing-box 没有「订阅」概念 —— 需要先跑 sing-box，再让客户端连它的本地 SOCKS。
 
 ---
 
