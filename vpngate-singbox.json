@@ -195,9 +195,9 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-08-vpn578671283",
-      "server": "27.89.23.138",
-      "server_port": 1833,
+      "tag": "JP-08-vpn526062445",
+      "server": "60.143.120.123",
+      "server_port": 1999,
       "network": "tcp",
       "username": "vpn",
       "password": "vpn",
@@ -403,7 +403,7 @@
         "JP-05-vpn324264097",
         "JP-06-vpn695500016",
         "JP-07-vpn990731293",
-        "JP-08-vpn578671283"
+        "JP-08-vpn526062445"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "5m",
@@ -437,7 +437,7 @@
         "JP-05-vpn324264097",
         "JP-06-vpn695500016",
         "JP-07-vpn990731293",
-        "JP-08-vpn578671283",
+        "JP-08-vpn526062445",
         "JP-09-public-vpn-192------",
         "JP-10-public-vpn-221------",
         "JP-11-public-vpn-105------",
