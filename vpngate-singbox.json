@@ -6,10 +6,10 @@
   "endpoints": [
     {
       "type": "openvpn-client",
-      "tag": "JP-01-vpn655036513",
-      "server": "116.12.3.7",
-      "server_port": 1331,
-      "network": "tcp",
+      "tag": "JP-01-vpn273958916",
+      "server": "133.32.180.119",
+      "server_port": 5642,
+      "network": "udp",
       "username": "vpn",
       "password": "vpn",
       "data_ciphers": [
@@ -87,10 +87,10 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-04-vpn956734226",
-      "server": "126.15.45.144",
-      "server_port": 1195,
-      "network": "udp",
+      "tag": "JP-04-vpn652219601",
+      "server": "175.132.193.61",
+      "server_port": 1744,
+      "network": "tcp",
       "username": "vpn",
       "password": "vpn",
       "data_ciphers": [
@@ -114,9 +114,9 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-05-vpn187938957",
-      "server": "131.213.241.62",
-      "server_port": 1465,
+      "tag": "JP-05-vpn956734226",
+      "server": "126.15.45.144",
+      "server_port": 1195,
       "network": "udp",
       "username": "vpn",
       "password": "vpn",
@@ -195,9 +195,9 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-08-vpn262831086",
-      "server": "153.151.191.71",
-      "server_port": 1510,
+      "tag": "JP-08-vpn844843933",
+      "server": "149.54.231.94",
+      "server_port": 1757,
       "network": "tcp",
       "username": "vpn",
       "password": "vpn",
@@ -330,8 +330,8 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-13-public-vpn-97------",
-      "server": "219.100.37.83",
+      "tag": "JP-13-public-vpn-118------",
+      "server": "219.100.37.87",
       "server_port": 443,
       "network": "tcp",
       "username": "vpn",
@@ -357,8 +357,8 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-14-public-vpn-102------",
-      "server": "219.100.37.32",
+      "tag": "JP-14-public-vpn-97------",
+      "server": "219.100.37.83",
       "server_port": 443,
       "network": "tcp",
       "username": "vpn",
@@ -396,14 +396,14 @@
       "type": "urltest",
       "tag": "优选",
       "outbounds": [
-        "JP-01-vpn655036513",
+        "JP-01-vpn273958916",
         "JP-02-vpn417812100",
         "JP-03-vpn587057222",
-        "JP-04-vpn956734226",
-        "JP-05-vpn187938957",
+        "JP-04-vpn652219601",
+        "JP-05-vpn956734226",
         "JP-06-vpn707710689",
         "JP-07-vpn367701259",
-        "JP-08-vpn262831086"
+        "JP-08-vpn844843933"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "5m",
@@ -417,8 +417,8 @@
         "JP-10-public-vpn-221------",
         "JP-11-public-vpn-105------",
         "JP-12-public-vpn-64------",
-        "JP-13-public-vpn-97------",
-        "JP-14-public-vpn-102------"
+        "JP-13-public-vpn-118------",
+        "JP-14-public-vpn-97------"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "5m",
@@ -430,20 +430,20 @@
       "outbounds": [
         "优选",
         "备胎",
-        "JP-01-vpn655036513",
+        "JP-01-vpn273958916",
         "JP-02-vpn417812100",
         "JP-03-vpn587057222",
-        "JP-04-vpn956734226",
-        "JP-05-vpn187938957",
+        "JP-04-vpn652219601",
+        "JP-05-vpn956734226",
         "JP-06-vpn707710689",
         "JP-07-vpn367701259",
-        "JP-08-vpn262831086",
+        "JP-08-vpn844843933",
         "JP-09-public-vpn-192------",
         "JP-10-public-vpn-221------",
         "JP-11-public-vpn-105------",
         "JP-12-public-vpn-64------",
-        "JP-13-public-vpn-97------",
-        "JP-14-public-vpn-102------"
+        "JP-13-public-vpn-118------",
+        "JP-14-public-vpn-97------"
       ],
       "default": "优选"
     },
