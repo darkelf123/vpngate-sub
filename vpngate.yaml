@@ -587,10 +587,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-07-vpn653624762"
+  - name: "JP-07-vpn367701259"
     type: openvpn
-    server: 133.123.164.14
-    port: 1505
+    server: 114.19.192.131
+    port: 1818
     proto: tcp
     udp: false
     username: "vpn"
@@ -678,10 +678,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn367701259"
+  - name: "JP-08-vpn262831086"
     type: openvpn
-    server: 114.19.192.131
-    port: 1818
+    server: 153.151.191.71
+    port: 1510
     proto: tcp
     udp: false
     username: "vpn"
@@ -1332,8 +1332,8 @@ proxy-groups:
       - "JP-04-vpn956734226"
       - "JP-05-vpn187938957"
       - "JP-06-vpn658377030"
-      - "JP-07-vpn653624762"
-      - "JP-08-vpn367701259"
+      - "JP-07-vpn367701259"
+      - "JP-08-vpn262831086"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1367,8 +1367,8 @@ proxy-groups:
       - "JP-04-vpn956734226"
       - "JP-05-vpn187938957"
       - "JP-06-vpn658377030"
-      - "JP-07-vpn653624762"
-      - "JP-08-vpn367701259"
+      - "JP-07-vpn367701259"
+      - "JP-08-vpn262831086"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
