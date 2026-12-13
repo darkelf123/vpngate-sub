@@ -41,10 +41,10 @@ dns:
     - 119.29.29.29
 
 proxies:
-  - name: "JP-01-vpn157645923"
+  - name: "JP-01-vpn525364126"
     type: openvpn
-    server: 122.211.144.118
-    port: 995
+    server: 126.150.102.96
+    port: 1649
     proto: tcp
     udp: false
     username: "vpn"
@@ -223,10 +223,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-03-vpn489644258"
+  - name: "JP-03-vpn720772320"
     type: openvpn
-    server: 126.95.101.235
-    port: 1720
+    server: 153.210.67.139
+    port: 1269
     proto: tcp
     udp: false
     username: "vpn"
@@ -314,10 +314,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-04-vpn162908384"
+  - name: "JP-04-vpn489644258"
     type: openvpn
-    server: 49.128.142.194
-    port: 1601
+    server: 126.95.101.235
+    port: 1720
     proto: tcp
     udp: false
     username: "vpn"
@@ -587,10 +587,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-07-vpn802766799"
+  - name: "JP-07-vpn743905499"
     type: openvpn
-    server: 175.128.95.93
-    port: 1648
+    server: 117.55.102.58
+    port: 1403
     proto: tcp
     udp: false
     username: "vpn"
@@ -678,10 +678,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn565794336"
+  - name: "JP-08-vpn896507000"
     type: openvpn
-    server: 126.92.111.173
-    port: 1637
+    server: 126.217.201.240
+    port: 1253
     proto: tcp
     udp: false
     username: "vpn"
@@ -1326,14 +1326,14 @@ proxy-groups:
     tolerance: 80
     lazy: true
     proxies:
-      - "JP-01-vpn157645923"
+      - "JP-01-vpn525364126"
       - "JP-02-vpn198331677"
-      - "JP-03-vpn489644258"
-      - "JP-04-vpn162908384"
+      - "JP-03-vpn720772320"
+      - "JP-04-vpn489644258"
       - "JP-05-vpn966880991"
       - "JP-06-vpn821452484"
-      - "JP-07-vpn802766799"
-      - "JP-08-vpn565794336"
+      - "JP-07-vpn743905499"
+      - "JP-08-vpn896507000"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1361,14 +1361,14 @@ proxy-groups:
       - "自动切换"
       - "优选"
       - "备胎"
-      - "JP-01-vpn157645923"
+      - "JP-01-vpn525364126"
       - "JP-02-vpn198331677"
-      - "JP-03-vpn489644258"
-      - "JP-04-vpn162908384"
+      - "JP-03-vpn720772320"
+      - "JP-04-vpn489644258"
       - "JP-05-vpn966880991"
       - "JP-06-vpn821452484"
-      - "JP-07-vpn802766799"
-      - "JP-08-vpn565794336"
+      - "JP-07-vpn743905499"
+      - "JP-08-vpn896507000"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
