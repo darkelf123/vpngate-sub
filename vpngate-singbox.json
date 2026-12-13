@@ -6,10 +6,10 @@
   "endpoints": [
     {
       "type": "openvpn-client",
-      "tag": "JP-01-vpn956734226",
-      "server": "126.15.45.144",
-      "server_port": 1195,
-      "network": "udp",
+      "tag": "JP-01-vpn509708696",
+      "server": "126.36.95.203",
+      "server_port": 1884,
+      "network": "tcp",
       "username": "vpn",
       "password": "vpn",
       "data_ciphers": [
@@ -33,10 +33,10 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-02-vpn487827484",
-      "server": "113.155.125.242",
-      "server_port": 1639,
-      "network": "tcp",
+      "tag": "JP-02-vpn956734226",
+      "server": "126.15.45.144",
+      "server_port": 1195,
+      "network": "udp",
       "username": "vpn",
       "password": "vpn",
       "data_ciphers": [
@@ -195,9 +195,9 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-08-vpn379404050",
-      "server": "221.44.227.125",
-      "server_port": 1611,
+      "tag": "JP-08-vpn479378455",
+      "server": "153.125.21.183",
+      "server_port": 1517,
       "network": "tcp",
       "username": "vpn",
       "password": "vpn",
@@ -396,14 +396,14 @@
       "type": "urltest",
       "tag": "优选",
       "outbounds": [
-        "JP-01-vpn956734226",
-        "JP-02-vpn487827484",
+        "JP-01-vpn509708696",
+        "JP-02-vpn956734226",
         "JP-03-vpn658377030",
         "JP-04-vpn707710689",
         "JP-05-vpn262831086",
         "JP-06-vpn844843933",
         "JP-07-vpn126377407",
-        "JP-08-vpn379404050"
+        "JP-08-vpn479378455"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "5m",
@@ -430,14 +430,14 @@
       "outbounds": [
         "优选",
         "备胎",
-        "JP-01-vpn956734226",
-        "JP-02-vpn487827484",
+        "JP-01-vpn509708696",
+        "JP-02-vpn956734226",
         "JP-03-vpn658377030",
         "JP-04-vpn707710689",
         "JP-05-vpn262831086",
         "JP-06-vpn844843933",
         "JP-07-vpn126377407",
-        "JP-08-vpn379404050",
+        "JP-08-vpn479378455",
         "JP-09-public-vpn-192------",
         "JP-10-public-vpn-221------",
         "JP-11-public-vpn-118------",
