@@ -41,12 +41,12 @@ dns:
     - 119.29.29.29
 
 proxies:
-  - name: "JP-01-vpn956734226"
+  - name: "JP-01-vpn509708696"
     type: openvpn
-    server: 126.15.45.144
-    port: 1195
-    proto: udp
-    udp: true
+    server: 126.36.95.203
+    port: 1884
+    proto: tcp
+    udp: false
     username: "vpn"
     password: "vpn"
     cipher: AES-128-CBC
@@ -132,12 +132,12 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-02-vpn487827484"
+  - name: "JP-02-vpn956734226"
     type: openvpn
-    server: 113.155.125.242
-    port: 1639
-    proto: tcp
-    udp: false
+    server: 126.15.45.144
+    port: 1195
+    proto: udp
+    udp: true
     username: "vpn"
     password: "vpn"
     cipher: AES-128-CBC
@@ -678,10 +678,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn379404050"
+  - name: "JP-08-vpn479378455"
     type: openvpn
-    server: 221.44.227.125
-    port: 1611
+    server: 153.125.21.183
+    port: 1517
     proto: tcp
     udp: false
     username: "vpn"
@@ -1326,14 +1326,14 @@ proxy-groups:
     tolerance: 80
     lazy: true
     proxies:
-      - "JP-01-vpn956734226"
-      - "JP-02-vpn487827484"
+      - "JP-01-vpn509708696"
+      - "JP-02-vpn956734226"
       - "JP-03-vpn658377030"
       - "JP-04-vpn707710689"
       - "JP-05-vpn262831086"
       - "JP-06-vpn844843933"
       - "JP-07-vpn126377407"
-      - "JP-08-vpn379404050"
+      - "JP-08-vpn479378455"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1361,14 +1361,14 @@ proxy-groups:
       - "自动切换"
       - "优选"
       - "备胎"
-      - "JP-01-vpn956734226"
-      - "JP-02-vpn487827484"
+      - "JP-01-vpn509708696"
+      - "JP-02-vpn956734226"
       - "JP-03-vpn658377030"
       - "JP-04-vpn707710689"
       - "JP-05-vpn262831086"
       - "JP-06-vpn844843933"
       - "JP-07-vpn126377407"
-      - "JP-08-vpn379404050"
+      - "JP-08-vpn479378455"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
