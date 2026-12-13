@@ -41,12 +41,12 @@ dns:
     - 119.29.29.29
 
 proxies:
-  - name: "JP-01-vpn187938957"
+  - name: "JP-01-vpn679329164"
     type: openvpn
-    server: 131.213.241.62
-    port: 1465
-    proto: udp
-    udp: true
+    server: 125.204.127.120
+    port: 1768
+    proto: tcp
+    udp: false
     username: "vpn"
     password: "vpn"
     cipher: AES-128-CBC
@@ -223,10 +223,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-03-vpn791379006"
+  - name: "JP-03-vpn-d-dell"
     type: openvpn
-    server: 211.7.96.100
-    port: 12022
+    server: 61.194.57.187
+    port: 1194
     proto: udp
     udp: true
     username: "vpn"
@@ -314,12 +314,12 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-04-vpn-d-dell"
+  - name: "JP-04-vpn897910605"
     type: openvpn
-    server: 61.194.57.187
-    port: 1194
-    proto: udp
-    udp: true
+    server: 118.82.55.107
+    port: 1290
+    proto: tcp
+    udp: false
     username: "vpn"
     password: "vpn"
     cipher: AES-128-CBC
@@ -678,10 +678,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn714838600"
+  - name: "JP-08-vpn321779845"
     type: openvpn
-    server: 106.157.203.136
-    port: 1568
+    server: 106.159.95.188
+    port: 1947
     proto: tcp
     udp: false
     username: "vpn"
@@ -860,9 +860,9 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-10-public-vpn-210·备胎-中继"
+  - name: "JP-10-public-vpn-39·备胎-中继"
     type: openvpn
-    server: 219.100.37.198
+    server: 219.100.37.3
     port: 443
     proto: tcp
     udp: false
@@ -951,9 +951,9 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-11-public-vpn-39·备胎-中继"
+  - name: "JP-11-public-vpn-210·备胎-中继"
     type: openvpn
-    server: 219.100.37.3
+    server: 219.100.37.198
     port: 443
     proto: tcp
     udp: false
@@ -1326,14 +1326,14 @@ proxy-groups:
     tolerance: 80
     lazy: true
     proxies:
-      - "JP-01-vpn187938957"
+      - "JP-01-vpn679329164"
       - "JP-02-vpn709682838"
-      - "JP-03-vpn791379006"
-      - "JP-04-vpn-d-dell"
+      - "JP-03-vpn-d-dell"
+      - "JP-04-vpn897910605"
       - "JP-05-vpn576080304"
       - "JP-06-vpn281431237"
       - "JP-07-vpn379404050"
-      - "JP-08-vpn714838600"
+      - "JP-08-vpn321779845"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1343,8 +1343,8 @@ proxy-groups:
     lazy: true
     proxies:
       - "JP-09-public-vpn-134·备胎-中继"
-      - "JP-10-public-vpn-210·备胎-中继"
-      - "JP-11-public-vpn-39·备胎-中继"
+      - "JP-10-public-vpn-39·备胎-中继"
+      - "JP-11-public-vpn-210·备胎-中继"
       - "JP-12-public-vpn-198·备胎-中继"
       - "JP-13-public-vpn-261·备胎-中继"
       - "JP-14-public-vpn-203·备胎-中继"
@@ -1361,14 +1361,14 @@ proxy-groups:
       - "自动切换"
       - "优选"
       - "备胎"
-      - "JP-01-vpn187938957"
+      - "JP-01-vpn679329164"
       - "JP-02-vpn709682838"
-      - "JP-03-vpn791379006"
-      - "JP-04-vpn-d-dell"
+      - "JP-03-vpn-d-dell"
+      - "JP-04-vpn897910605"
       - "JP-05-vpn576080304"
       - "JP-06-vpn281431237"
       - "JP-07-vpn379404050"
-      - "JP-08-vpn714838600"
+      - "JP-08-vpn321779845"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
