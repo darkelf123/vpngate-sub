@@ -223,10 +223,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-03-vpn433650989"
+  - name: "JP-03-vpn570604960"
     type: openvpn
-    server: 114.19.166.236
-    port: 1903
+    server: 36.2.152.214
+    port: 1868
     proto: tcp
     udp: false
     username: "vpn"
@@ -405,10 +405,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-05-vpn897910605"
+  - name: "JP-05-vpn154872091"
     type: openvpn
-    server: 118.82.55.107
-    port: 1290
+    server: 126.216.148.248
+    port: 1449
     proto: tcp
     udp: false
     username: "vpn"
@@ -496,10 +496,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-06-vpn277254909"
+  - name: "JP-06-vpn897910605"
     type: openvpn
-    server: 111.111.5.138
-    port: 1662
+    server: 118.82.55.107
+    port: 1290
     proto: tcp
     udp: false
     username: "vpn"
@@ -1328,10 +1328,10 @@ proxy-groups:
     proxies:
       - "JP-01-vpn980601527"
       - "JP-02-vpn838701359"
-      - "JP-03-vpn433650989"
+      - "JP-03-vpn570604960"
       - "JP-04-vpn823585109"
-      - "JP-05-vpn897910605"
-      - "JP-06-vpn277254909"
+      - "JP-05-vpn154872091"
+      - "JP-06-vpn897910605"
       - "JP-07-vpn466639974"
       - "JP-08-vpn935956948"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
@@ -1363,10 +1363,10 @@ proxy-groups:
       - "备胎"
       - "JP-01-vpn980601527"
       - "JP-02-vpn838701359"
-      - "JP-03-vpn433650989"
+      - "JP-03-vpn570604960"
       - "JP-04-vpn823585109"
-      - "JP-05-vpn897910605"
-      - "JP-06-vpn277254909"
+      - "JP-05-vpn154872091"
+      - "JP-06-vpn897910605"
       - "JP-07-vpn466639974"
       - "JP-08-vpn935956948"
 
