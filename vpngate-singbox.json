@@ -195,9 +195,9 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-08-vpn875529462",
-      "server": "221.71.170.232",
-      "server_port": 1379,
+      "tag": "JP-08-vpn433650989",
+      "server": "114.19.166.236",
+      "server_port": 1903,
       "network": "tcp",
       "username": "vpn",
       "password": "vpn",
@@ -303,8 +303,8 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-12-public-vpn-64------",
-      "server": "219.100.37.23",
+      "tag": "JP-12-public-vpn-97------",
+      "server": "219.100.37.83",
       "server_port": 443,
       "network": "tcp",
       "username": "vpn",
@@ -330,8 +330,8 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-13-public-vpn-97------",
-      "server": "219.100.37.83",
+      "tag": "JP-13-public-vpn-64------",
+      "server": "219.100.37.23",
       "server_port": 443,
       "network": "tcp",
       "username": "vpn",
@@ -403,7 +403,7 @@
         "JP-05-vpn311904526",
         "JP-06-vpn489644258",
         "JP-07-vpn424009077",
-        "JP-08-vpn875529462"
+        "JP-08-vpn433650989"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "5m",
@@ -416,8 +416,8 @@
         "JP-09-public-vpn-192------",
         "JP-10-public-vpn-221------",
         "JP-11-public-vpn-105------",
-        "JP-12-public-vpn-64------",
-        "JP-13-public-vpn-97------",
+        "JP-12-public-vpn-97------",
+        "JP-13-public-vpn-64------",
         "JP-14-public-vpn-102------"
       ],
       "url": "http://www.gstatic.com/generate_204",
@@ -437,12 +437,12 @@
         "JP-05-vpn311904526",
         "JP-06-vpn489644258",
         "JP-07-vpn424009077",
-        "JP-08-vpn875529462",
+        "JP-08-vpn433650989",
         "JP-09-public-vpn-192------",
         "JP-10-public-vpn-221------",
         "JP-11-public-vpn-105------",
-        "JP-12-public-vpn-64------",
-        "JP-13-public-vpn-97------",
+        "JP-12-public-vpn-97------",
+        "JP-13-public-vpn-64------",
         "JP-14-public-vpn-102------"
       ],
       "default": "优选"
