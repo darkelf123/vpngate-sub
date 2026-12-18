@@ -678,10 +678,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn875529462"
+  - name: "JP-08-vpn521662939"
     type: openvpn
-    server: 221.71.170.232
-    port: 1379
+    server: 180.197.120.123
+    port: 1393
     proto: tcp
     udp: false
     username: "vpn"
@@ -1333,7 +1333,7 @@ proxy-groups:
       - "JP-05-vpn857992852"
       - "JP-06-vpn291007099"
       - "JP-07-vpn311904526"
-      - "JP-08-vpn875529462"
+      - "JP-08-vpn521662939"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1368,7 +1368,7 @@ proxy-groups:
       - "JP-05-vpn857992852"
       - "JP-06-vpn291007099"
       - "JP-07-vpn311904526"
-      - "JP-08-vpn875529462"
+      - "JP-08-vpn521662939"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
