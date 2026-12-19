@@ -496,10 +496,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-06-vpn119456018"
+  - name: "JP-06-vpn657011480"
     type: openvpn
-    server: 60.129.90.182
-    port: 1926
+    server: 58.3.154.51
+    port: 1869
     proto: tcp
     udp: false
     username: "vpn"
@@ -587,10 +587,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-07-vpn576080304"
+  - name: "JP-07-vpn559841433"
     type: openvpn
-    server: 126.145.125.132
-    port: 1901
+    server: 59.129.176.190
+    port: 1474
     proto: tcp
     udp: false
     username: "vpn"
@@ -678,12 +678,12 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn400835378"
+  - name: "JP-08-vpn905119307"
     type: openvpn
-    server: 203.165.155.236
-    port: 1927
-    proto: tcp
-    udp: false
+    server: 124.45.20.8
+    port: 1297
+    proto: udp
+    udp: true
     username: "vpn"
     password: "vpn"
     cipher: AES-128-CBC
@@ -1331,9 +1331,9 @@ proxy-groups:
       - "JP-03-vpn342403714"
       - "JP-04-vpn258131712"
       - "JP-05-vpn778887611"
-      - "JP-06-vpn119456018"
-      - "JP-07-vpn576080304"
-      - "JP-08-vpn400835378"
+      - "JP-06-vpn657011480"
+      - "JP-07-vpn559841433"
+      - "JP-08-vpn905119307"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1366,9 +1366,9 @@ proxy-groups:
       - "JP-03-vpn342403714"
       - "JP-04-vpn258131712"
       - "JP-05-vpn778887611"
-      - "JP-06-vpn119456018"
-      - "JP-07-vpn576080304"
-      - "JP-08-vpn400835378"
+      - "JP-06-vpn657011480"
+      - "JP-07-vpn559841433"
+      - "JP-08-vpn905119307"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
