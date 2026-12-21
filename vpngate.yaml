@@ -314,12 +314,12 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-04-vpn258563631"
+  - name: "JP-04-vpn408196292"
     type: openvpn
-    server: 153.232.63.218
-    port: 1423
-    proto: tcp
-    udp: false
+    server: 217.178.165.48
+    port: 25643
+    proto: udp
+    udp: true
     username: "vpn"
     password: "vpn"
     cipher: AES-128-CBC
@@ -1329,7 +1329,7 @@ proxy-groups:
       - "JP-01-vpn609012261"
       - "JP-02-vpn832583593"
       - "JP-03-vpn522086169"
-      - "JP-04-vpn258563631"
+      - "JP-04-vpn408196292"
       - "JP-05-vpn632661781"
       - "JP-06-vpn796152758"
       - "JP-07-vpn687361087"
@@ -1364,7 +1364,7 @@ proxy-groups:
       - "JP-01-vpn609012261"
       - "JP-02-vpn832583593"
       - "JP-03-vpn522086169"
-      - "JP-04-vpn258563631"
+      - "JP-04-vpn408196292"
       - "JP-05-vpn632661781"
       - "JP-06-vpn796152758"
       - "JP-07-vpn687361087"
