@@ -314,10 +314,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-04-vpn293400493"
+  - name: "JP-04-vpn267947139"
     type: openvpn
-    server: 126.15.48.113
-    port: 1330
+    server: 123.219.106.133
+    port: 1663
     proto: tcp
     udp: false
     username: "vpn"
@@ -678,12 +678,12 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn981697033"
+  - name: "JP-08-vpn159596463"
     type: openvpn
-    server: 113.145.230.120
-    port: 1254
-    proto: tcp
-    udp: false
+    server: 133.32.1.84
+    port: 27283
+    proto: udp
+    udp: true
     username: "vpn"
     password: "vpn"
     cipher: AES-128-CBC
@@ -1329,11 +1329,11 @@ proxy-groups:
       - "JP-01-vpn390088297"
       - "JP-02-vpn304914558"
       - "JP-03-vpn898436612"
-      - "JP-04-vpn293400493"
+      - "JP-04-vpn267947139"
       - "JP-05-vpn494800987"
       - "JP-06-vpn525364126"
       - "JP-07-vpn479781942"
-      - "JP-08-vpn981697033"
+      - "JP-08-vpn159596463"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1364,11 +1364,11 @@ proxy-groups:
       - "JP-01-vpn390088297"
       - "JP-02-vpn304914558"
       - "JP-03-vpn898436612"
-      - "JP-04-vpn293400493"
+      - "JP-04-vpn267947139"
       - "JP-05-vpn494800987"
       - "JP-06-vpn525364126"
       - "JP-07-vpn479781942"
-      - "JP-08-vpn981697033"
+      - "JP-08-vpn159596463"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
