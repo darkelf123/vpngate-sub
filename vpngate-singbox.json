@@ -6,9 +6,9 @@
   "endpoints": [
     {
       "type": "openvpn-client",
-      "tag": "JP-01-vpn615046637",
-      "server": "133.203.26.64",
-      "server_port": 1341,
+      "tag": "JP-01-laud",
+      "server": "115.179.206.241",
+      "server_port": 443,
       "network": "tcp",
       "username": "vpn",
       "password": "vpn",
@@ -87,10 +87,10 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-04-vpn393802235",
-      "server": "14.132.22.164",
-      "server_port": 1908,
-      "network": "tcp",
+      "tag": "JP-04-vpn357972043",
+      "server": "220.150.185.169",
+      "server_port": 1764,
+      "network": "udp",
       "username": "vpn",
       "password": "vpn",
       "data_ciphers": [
@@ -396,10 +396,10 @@
       "type": "urltest",
       "tag": "优选",
       "outbounds": [
-        "JP-01-vpn615046637",
+        "JP-01-laud",
         "JP-02-vpn564748125",
         "JP-03-vpn632661781",
-        "JP-04-vpn393802235",
+        "JP-04-vpn357972043",
         "JP-05-vpn564292167",
         "JP-06-kanratown",
         "JP-07-vpn267521680",
@@ -430,10 +430,10 @@
       "outbounds": [
         "优选",
         "备胎",
-        "JP-01-vpn615046637",
+        "JP-01-laud",
         "JP-02-vpn564748125",
         "JP-03-vpn632661781",
-        "JP-04-vpn393802235",
+        "JP-04-vpn357972043",
         "JP-05-vpn564292167",
         "JP-06-kanratown",
         "JP-07-vpn267521680",
