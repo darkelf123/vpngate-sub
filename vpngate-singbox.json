@@ -114,9 +114,9 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-05-vpn538168028",
-      "server": "58.188.113.188",
-      "server_port": 443,
+      "tag": "JP-05-vpn184169581",
+      "server": "219.115.218.14",
+      "server_port": 1713,
       "network": "tcp",
       "username": "vpn",
       "password": "vpn",
@@ -141,9 +141,9 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-06-vpn184169581",
-      "server": "219.115.218.14",
-      "server_port": 1713,
+      "tag": "JP-06-vpn223004427",
+      "server": "183.176.185.185",
+      "server_port": 1424,
       "network": "tcp",
       "username": "vpn",
       "password": "vpn",
@@ -249,8 +249,8 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-10-public-vpn-221------",
-      "server": "219.100.37.184",
+      "tag": "JP-10-public-vpn-76------",
+      "server": "219.100.37.50",
       "server_port": 443,
       "network": "tcp",
       "username": "vpn",
@@ -357,8 +357,8 @@
     },
     {
       "type": "openvpn-client",
-      "tag": "JP-14-public-vpn-118------",
-      "server": "219.100.37.87",
+      "tag": "JP-14-public-vpn-65------",
+      "server": "219.100.37.82",
       "server_port": 443,
       "network": "tcp",
       "username": "vpn",
@@ -400,8 +400,8 @@
         "JP-02-vpn587057222",
         "JP-03-vpn655036513",
         "JP-04-vpn449287030",
-        "JP-05-vpn538168028",
-        "JP-06-vpn184169581",
+        "JP-05-vpn184169581",
+        "JP-06-vpn223004427",
         "JP-07-vpn215888696",
         "JP-08-vpn652219601"
       ],
@@ -414,11 +414,11 @@
       "tag": "备胎",
       "outbounds": [
         "JP-09-public-vpn-192------",
-        "JP-10-public-vpn-221------",
+        "JP-10-public-vpn-76------",
         "JP-11-public-vpn-105------",
         "JP-12-public-vpn-64------",
         "JP-13-public-vpn-102------",
-        "JP-14-public-vpn-118------"
+        "JP-14-public-vpn-65------"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "5m",
@@ -434,16 +434,16 @@
         "JP-02-vpn587057222",
         "JP-03-vpn655036513",
         "JP-04-vpn449287030",
-        "JP-05-vpn538168028",
-        "JP-06-vpn184169581",
+        "JP-05-vpn184169581",
+        "JP-06-vpn223004427",
         "JP-07-vpn215888696",
         "JP-08-vpn652219601",
         "JP-09-public-vpn-192------",
-        "JP-10-public-vpn-221------",
+        "JP-10-public-vpn-76------",
         "JP-11-public-vpn-105------",
         "JP-12-public-vpn-64------",
         "JP-13-public-vpn-102------",
-        "JP-14-public-vpn-118------"
+        "JP-14-public-vpn-65------"
       ],
       "default": "优选"
     },
