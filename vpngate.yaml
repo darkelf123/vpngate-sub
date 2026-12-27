@@ -132,10 +132,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-02-vpn277254909"
+  - name: "JP-02-vpn570604960"
     type: openvpn
-    server: 111.111.5.138
-    port: 1662
+    server: 36.2.152.214
+    port: 1868
     proto: tcp
     udp: false
     username: "vpn"
@@ -1327,7 +1327,7 @@ proxy-groups:
     lazy: true
     proxies:
       - "JP-01-vpn752229453"
-      - "JP-02-vpn277254909"
+      - "JP-02-vpn570604960"
       - "JP-03-vpn164332738"
       - "JP-04-vpn999680564"
       - "JP-05-vpn122623644"
@@ -1362,7 +1362,7 @@ proxy-groups:
       - "优选"
       - "备胎"
       - "JP-01-vpn752229453"
-      - "JP-02-vpn277254909"
+      - "JP-02-vpn570604960"
       - "JP-03-vpn164332738"
       - "JP-04-vpn999680564"
       - "JP-05-vpn122623644"
