@@ -132,10 +132,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-02-vpn928190785"
+  - name: "JP-02-laud"
     type: openvpn
-    server: 220.210.140.110
-    port: 1284
+    server: 115.179.206.241
+    port: 443
     proto: tcp
     udp: false
     username: "vpn"
@@ -223,10 +223,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-03-vpn223114256"
+  - name: "JP-03-vpn928190785"
     type: openvpn
-    server: 126.26.225.118
-    port: 1210
+    server: 220.210.140.110
+    port: 1284
     proto: tcp
     udp: false
     username: "vpn"
@@ -1327,8 +1327,8 @@ proxy-groups:
     lazy: true
     proxies:
       - "JP-01-vpn877981912"
-      - "JP-02-vpn928190785"
-      - "JP-03-vpn223114256"
+      - "JP-02-laud"
+      - "JP-03-vpn928190785"
       - "JP-04-vpn644161234"
       - "JP-05-vpn687361087"
       - "JP-06-vpn757848378"
@@ -1362,8 +1362,8 @@ proxy-groups:
       - "优选"
       - "备胎"
       - "JP-01-vpn877981912"
-      - "JP-02-vpn928190785"
-      - "JP-03-vpn223114256"
+      - "JP-02-laud"
+      - "JP-03-vpn928190785"
       - "JP-04-vpn644161234"
       - "JP-05-vpn687361087"
       - "JP-06-vpn757848378"
