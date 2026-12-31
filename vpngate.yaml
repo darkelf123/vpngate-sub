@@ -41,10 +41,10 @@ dns:
     - 119.29.29.29
 
 proxies:
-  - name: "JP-01-vpn617491321"
+  - name: "JP-01-vpn600849538"
     type: openvpn
-    server: 222.150.45.218
-    port: 1931
+    server: 119.239.106.128
+    port: 1258
     proto: tcp
     udp: false
     username: "vpn"
@@ -132,10 +132,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-02-vpn600849538"
+  - name: "JP-02-vpn398717146"
     type: openvpn
-    server: 119.239.106.128
-    port: 1258
+    server: 118.104.79.222
+    port: 1289
     proto: tcp
     udp: false
     username: "vpn"
@@ -587,10 +587,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-07-vpn755967672"
+  - name: "JP-07-vpn388072280"
     type: openvpn
-    server: 203.133.220.104
-    port: 1731
+    server: 111.96.156.52
+    port: 1336
     proto: tcp
     udp: false
     username: "vpn"
@@ -678,10 +678,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn161939641"
+  - name: "JP-08-vpn747396066"
     type: openvpn
-    server: 60.91.40.164
-    port: 1374
+    server: 106.177.161.112
+    port: 1270
     proto: tcp
     udp: false
     username: "vpn"
@@ -1326,14 +1326,14 @@ proxy-groups:
     tolerance: 80
     lazy: true
     proxies:
-      - "JP-01-vpn617491321"
-      - "JP-02-vpn600849538"
+      - "JP-01-vpn600849538"
+      - "JP-02-vpn398717146"
       - "JP-03-vpn632661781"
       - "JP-04-vpn880402492"
       - "JP-05-vpn853562180"
       - "JP-06-vpn910625708"
-      - "JP-07-vpn755967672"
-      - "JP-08-vpn161939641"
+      - "JP-07-vpn388072280"
+      - "JP-08-vpn747396066"
   # 备胎：public-vpn 共享中继 + 机房备胎。只在优选全灭时兜底。
   - name: "备胎"
     type: url-test
@@ -1361,14 +1361,14 @@ proxy-groups:
       - "自动切换"
       - "优选"
       - "备胎"
-      - "JP-01-vpn617491321"
-      - "JP-02-vpn600849538"
+      - "JP-01-vpn600849538"
+      - "JP-02-vpn398717146"
       - "JP-03-vpn632661781"
       - "JP-04-vpn880402492"
       - "JP-05-vpn853562180"
       - "JP-06-vpn910625708"
-      - "JP-07-vpn755967672"
-      - "JP-08-vpn161939641"
+      - "JP-07-vpn388072280"
+      - "JP-08-vpn747396066"
 
 rules:
   # 内网/组播/保留地址直连 (在路由器上尤其重要: 否则访问 192.168.x.x 也会绕一圈 VPN)
